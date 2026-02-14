@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 A Special Question For You 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            overflow: hidden;
+        }
+
+        .title-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Floating Hearts Animation */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle animation */
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Pulse animation for title */
+        @keyframes pulse-love {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse-love {
+            animation: pulse-love 2s ease-in-out infinite;
+        }
+
+        /* Button glow effect */
+        .glow-btn {
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.6),
+                        0 0 40px rgba(255, 105, 180, 0.4),
+                        0 0 60px rgba(255, 105, 180, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.8),
+                        0 0 60px rgba(255, 105, 180, 0.6),
+                        0 0 90px rgba(255, 105, 180, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* No button escape */
+        .no-btn {
+            transition: all 0.1s ease;
+        }
+
+        /* Success message animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Heart beat animation */
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        .heart-beat {
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        /* Background gradient animation */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animated-bg {
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #ff6b95, #ffc3d7);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        /* Success background */
+        .success-bg {
+            background: linear-gradient(-45deg, #ff6b95, #ff9a9e, #fecfef, #ff85a2);
+            background-size: 400% 400%;
+            animation: gradientShift 4s ease infinite;
+        }
+    </style>
+</head>
+<body class="animated-bg flex items-center justify-center min-h-screen">
+    
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main Question Card -->
+    <div id="questionCard" class="relative z-10 bg-white/30 backdrop-blur-lg rounded-3xl p-12 shadow-2xl max-w-lg mx-4 text-center border border-white/50">
+        
+        <!-- Decorative Hearts -->
+        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2">
+            <span class="text-5xl heart-beat">💕</span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="title-font text-5xl md:text-6xl text-pink-600 mb-8 pulse-love drop-shadow-lg">
+            Will You Be My Valentine?
+        </h1>
+
+        <!-- Decorative line -->
+        <div class="flex items-center justify-center gap-4 mb-8">
+            <span class="text-2xl">💝</span>
+            <div class="h-0.5 w-20 bg-gradient-to-r from-transparent via-pink-400 to-transparent"></div>
+            <span class="text-2xl">💝</span>
+        </div>
+
+        <!-- Cute message -->
+        <p class="text-pink-700 text-lg mb-10 font-medium">
+            You make my heart skip a beat every single day... 
+            <span class="inline-block animate-bounce">💓</span>
+        </p>
+
+        <!-- Buttons Container -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 relative" id="buttonsContainer">
+            
+            <!-- Yes Button -->
+            <button id="yesBtn" 
+                    onclick="sayYes()"
+                    class="glow-btn bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold py-4 px-12 rounded-full text-xl hover:from-pink-600 hover:to-rose-600 transform transition-all duration-300 shadow-lg">
+                Yes! 💖
+            </button>
+
+            <!-- No Button -->
+            <button id="noBtn" 
+                    onmouseover="escapeButton()"
+                    onclick="escapeButton()"
+                    ontouchstart="escapeButton()"
+                    class="no-btn bg-gradient-to-r from-gray-300 to-gray-400 text-gray-700 font-bold py-4 px-12 rounded-full text-xl hover:from-gray-400 hover:to-gray-500 transform transition-all duration-300 shadow-lg">
+                No 😢
+            </button>
+        </div>
+
+        <!-- Fun hint -->
+        <p class="text-pink-400 text-sm mt-6 italic opacity-70">
+            (There's only one correct answer here 😉)
+        </p>
+    </div>
+
+    <!-- Success Message (Hidden Initially) -->
+    <div id="successCard" class="hidden relative z-10 text-center">
+        
+        <div class="bg-white/40 backdrop-blur-lg rounded-3xl p-12 shadow-2xl max-w-lg mx-4 border border-white/50 fade-in-up">
+            
+            <!-- Big Heart -->
+            <div class="text-8xl mb-6 heart-beat">
+                💕
+            </div>
+
+            <!-- Success Title -->
+            <h1 class="title-font text-6xl md:text-7xl text-pink-600 mb-6 drop-shadow-lg">
+                I Love You Forever Sandu!
+            </h1>
+
+            <!-- Hearts decoration -->
+            <div class="flex justify-center gap-2 mb-6">
+                <span class="text-3xl animate-pulse">❤️</span>
+                <span class="text-3xl animate-pulse" style="animation-delay: 0.2s">💕</span>
+                <span class="text-3xl animate-pulse" style="animation-delay: 0.4s">💖</span>
+                <span class="text-3xl animate-pulse" style="animation-delay: 0.6s">💕</span>
+                <span class="text-3xl animate-pulse" style="animation-delay: 0.8s">❤️</span>
+            </div>
+
+            <!-- Sweet message -->
+            <p class="text-pink-700 text-xl font-medium leading-relaxed">
+                You've made me the happiest person in the world! 
+                <br>
+                <span class="text-2xl">🥰</span>
+            </p>
+
+            <div class="mt-8 text-pink-500 text-lg">
+                Happy Valentine's Day, My Love! 
+                <span class="text-2xl">🌹</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const hearts = ['❤️', '💕', '💖', '💗', '💓', '💝', '🩷', '💘'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+
+        // Initial hearts
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createHeart, i * 300);
+        }
+
+        // Continuous hearts
+        setInterval(createHeart, 500);
+
+        // No button escape function
+        function escapeButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('buttonsContainer');
+            
+            // Get viewport dimensions
+            const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+            const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+            
+            // Calculate random position within viewport with padding
+            const padding = 100;
+            const randomX = Math.random() * (vw - 200 - padding * 2) + padding;
+            const randomY = Math.random() * (vh - 100 - padding * 2) + padding;
+            
+            // Move button to random position
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '100';
+        }
+
+        // Yes button click handler
+        function sayYes() {
+            const questionCard = document.getElementById('questionCard');
+            const successCard = document.getElementById('successCard');
+            const noBtn = document.getElementById('noBtn');
+            
+            // Hide no button
+            noBtn.style.display = 'none';
+            
+            // Fade out question
+            questionCard.style.opacity = '0';
+            questionCard.style.transform = 'scale(0.9)';
+            questionCard.style.transition = 'all 0.5s ease';
+            
+            setTimeout(() => {
+                questionCard.classList.add('hidden');
+                successCard.classList.remove('hidden');
+                
+                // Change background
+                document.body.classList.remove('animated-bg');
+                document.body.classList.add('success-bg');
+                
+                // Create confetti
+                createConfetti();
+                
+                // Create more hearts
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(createHeart, i * 100);
+                }
+            }, 500);
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff6b95', '#ffc3d7', '#ff9a9e', '#fecfef', '#ffffff', '#ff85a2', '#ffb6c1'];
+            const shapes = ['❤️', '💕', '✨', '💖', '🌸', '💗'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    confetti.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 50);
+            }
+        }
+
+        // Add sparkles randomly
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 3000);
+        }
+
+        setInterval(createSparkle, 300);
+    </script>
+</body>
+</html>
